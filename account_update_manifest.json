@@ -1,0 +1,260 @@
+{
+  "from": "mobile-release-v1",
+  "files": {
+    ".env.example": {
+      "old": "b74162172ad0b7b2d7d6c79d4174868f0fc4ee98b68f04d4bcfa1af9c67b666a",
+      "old_text": "b74162172ad0b7b2d7d6c79d4174868f0fc4ee98b68f04d4bcfa1af9c67b666a",
+      "new": "74848ad57bfe912408b16f0b4e3fe90b305505c9002e33a8ea8803b1253d6fdc"
+    },
+    ".gitignore": {
+      "old": "d8b4a58966f6ea3ec607faee6672d39498244670f01a083c4bf1f2f197b558c3",
+      "old_text": "d8b4a58966f6ea3ec607faee6672d39498244670f01a083c4bf1f2f197b558c3",
+      "new": "d3eca911616462e6219c02812b7f671e746afdf01babbcf055bd379dcce58eb6"
+    },
+    "README.md": {
+      "old": "9a7d2eaf474bc99179b3898a52b65eedc4a5faf8f981e270c3ca0462901b56f4",
+      "old_text": "9a7d2eaf474bc99179b3898a52b65eedc4a5faf8f981e270c3ca0462901b56f4",
+      "new": "00c65553b6b3fa8983f3550962697e044c82b5cc3fff435d6e63d21dc0fdff10"
+    },
+    "backend/app/api/v1/endpoints/registration.py": {
+      "old": null,
+      "old_text": null,
+      "new": "f51db436b393438a67081fc8659ef8dcd0394e95967e948e15acd092ccaf0fd7"
+    },
+    "backend/app/api/v1/router.py": {
+      "old": "738b9a1fba21340e2b550d315630abbd25235337f7aec2f8d8f8e3fcc9a1c767",
+      "old_text": "738b9a1fba21340e2b550d315630abbd25235337f7aec2f8d8f8e3fcc9a1c767",
+      "new": "08fe6f6ab7bdb6823c0e010bcdb017d69b5d3ffd468fae1f8677a2004f1ae551"
+    },
+    "backend/app/core/authorization.py": {
+      "old": "bf1209171f38f7cead8bb805f5f42e2a71bed3f50444dffdc8da39cfe64ad4cc",
+      "old_text": "a695a4b96bab7e6eb9d6d6ff428fab454ba309875020d0ea6c84f2859aae01da",
+      "new": "4c3d26aebda196e058155ac6f019916b4a3995eab12eece51a733c4e048bbd4e"
+    },
+    "backend/app/core/config.py": {
+      "old": "e7bcd70400e036d25172266fcd4c40916db7acefb5c3301e64531ece947c9bcb",
+      "old_text": "e7bcd70400e036d25172266fcd4c40916db7acefb5c3301e64531ece947c9bcb",
+      "new": "38739d0dc521cd90cb6cfb82bd2d10aa334cc7efc1f0b59e83a0d65069043e0a"
+    },
+    "backend/app/main.py": {
+      "old": "9a940e76661fdec037778251558fd34a272de16684ec4a67183412566aec89df",
+      "old_text": "9a940e76661fdec037778251558fd34a272de16684ec4a67183412566aec89df",
+      "new": "a0c64dd8327b799e8ee12a12b337dac96e57f2c7d7c25b6650ce2fb0880e7d77"
+    },
+    "backend/tests/integration/test_auth_api.py": {
+      "old": "8d23a15cbb1a092259ce3a88f602d3da60db0f46bd43a56205deece14fd365ad",
+      "old_text": "3bf1f33c4d1c2feeb1a427069eb444f813d45b8305bac9c4f067eba721a3dd0e",
+      "new": "4efc5d0fb110334a4fd430b73dad5dbd4d16083692c5799a19de078f2ae51fd1"
+    },
+    "backend/tests/unit/test_account_upgrade.py": {
+      "old": null,
+      "old_text": null,
+      "new": "9cf33ec28750fc2eff5606969029c8c477bb109fb1261acb14a17d0f77f3acc7"
+    },
+    "docs/ACCOUNT_UPGRADE.md": {
+      "old": null,
+      "old_text": null,
+      "new": "7af49d912c69051890a1506177350985c021107717a977980618ebb10c5e69ae"
+    },
+    "docs/API_REFERENCE.md": {
+      "old": "b5340a75a0911e0081caa443060cf3a7df1c1205b2deeed166867adb9ac1bd45",
+      "old_text": "b5340a75a0911e0081caa443060cf3a7df1c1205b2deeed166867adb9ac1bd45",
+      "new": "ca80f13341020f2eb12e56d8f1f6225378d5ab816393e20ccc5d69ef8c6b3abb"
+    },
+    "docs/ARCHITECTURE.md": {
+      "old": "47176c82ca4765acc58a5921c67a1624d51ff3628aabfece4aaca3d4044fd703",
+      "old_text": "47176c82ca4765acc58a5921c67a1624d51ff3628aabfece4aaca3d4044fd703",
+      "new": "e6898328e225ed8cf509bd3d0376c6c43578851fe009cf279e28d2dae1eb3723"
+    },
+    "docs/MOBILE.md": {
+      "old": "4549b18f8d93aafca57a6834678dc511bb2925e97d7f4e2e1df3e9ef7e423eff",
+      "old_text": "4549b18f8d93aafca57a6834678dc511bb2925e97d7f4e2e1df3e9ef7e423eff",
+      "new": "7a84b3b10fcc065c3626bd470b8d40e66d267121033c48d509287bbf79423842"
+    },
+    "docs/VERIFICATION.md": {
+      "old": "01df4b75ed3469ae2560a7859ac5bda91838e45058216d3305fa1be3c55fcd91",
+      "old_text": "01df4b75ed3469ae2560a7859ac5bda91838e45058216d3305fa1be3c55fcd91",
+      "new": "a886b6cbac4e4199eadeaaabce102845bdd223f472ccf84c27f353b547ef0ac3"
+    },
+    "frontend/dist/assets/index-1LfzRTDf.css": {
+      "old": null,
+      "old_text": null,
+      "new": "c845b7a667b143f70a11edb2a583b602c0f8c6a65fc4802d220c79be1fe79cb4"
+    },
+    "frontend/dist/assets/index-D0MV_gX-.js": {
+      "old": null,
+      "old_text": null,
+      "new": "9e9febd17f9ee334170d921e8bbfac239991ddbbbcd1a170eb76a9a4411f822b"
+    },
+    "frontend/dist/index.html": {
+      "old": "a6726aff13ce050389e9c9d8401f2687fb6815deaa4b23766fa4515e8fede1fe",
+      "old_text": "a6726aff13ce050389e9c9d8401f2687fb6815deaa4b23766fa4515e8fede1fe",
+      "new": "1f736e0cf8e153d528a093dc402f8232cc2eeed1729a2b71ce045b17450f1d89"
+    },
+    "frontend/src/Admin.tsx": {
+      "old": "20af4dc49a99f1864dca0f42bb68be7b62341857fec2f59b12fc6cf4564312ac",
+      "old_text": "20af4dc49a99f1864dca0f42bb68be7b62341857fec2f59b12fc6cf4564312ac",
+      "new": "d15a772f1c46154bc9d04ea137851027b2afe35290ae7100c5e3c2a5923fd439"
+    },
+    "frontend/src/App.tsx": {
+      "old": "062772484b685e9e3a76dbbe49e9d3d2f0eab1e48a7b6f404196532233ed5b09",
+      "old_text": "062772484b685e9e3a76dbbe49e9d3d2f0eab1e48a7b6f404196532233ed5b09",
+      "new": "7333fdcb98a47dbcf27d353571d576f6e9efc6c687a221ad24ecdec02fe3257a"
+    },
+    "frontend/src/api.ts": {
+      "old": "7f844420076beecc79363f55991d96e5aeba4c6f0589df6a5a7ff0bcea8a0ca1",
+      "old_text": "7f844420076beecc79363f55991d96e5aeba4c6f0589df6a5a7ff0bcea8a0ca1",
+      "new": "9b92bf792f671d4af395439085fb31eb2d67341645a895e2377b066fd7867c21"
+    },
+    "frontend/src/style.css": {
+      "old": "1551797e2e36ca1f0c46f577bf9b33c00644467d8d005569017a5e86dd055671",
+      "old_text": "1551797e2e36ca1f0c46f577bf9b33c00644467d8d005569017a5e86dd055671",
+      "new": "8906f64bcb8133319d817ec61534f340c8bb1584abb9191179f63d6c2297d01d"
+    },
+    "frontend/tests/ui_smoke.py": {
+      "old": "80e7e94b7ca15c802caa1387d405ad43fce1d63034de8587a0de6f47a6e6a1ad",
+      "old_text": "80e7e94b7ca15c802caa1387d405ad43fce1d63034de8587a0de6f47a6e6a1ad",
+      "new": "498881e35fd9ac8f9c03dcb4b82185bab5063c37eaed0ae01ccbd50e5b624615"
+    },
+    "postman/SmartLib_OpenAPI.json": {
+      "old": "2c6b5ffa94bc601c4cb8600570b2ab798a606888abbb9a0984dde0d696ffd9fc",
+      "old_text": "2c6b5ffa94bc601c4cb8600570b2ab798a606888abbb9a0984dde0d696ffd9fc",
+      "new": "9fd859fe47e3b51921e2770b8fbabb61aa00bdcc9fabbaa577c92f25e70c3d76"
+    },
+    "scripts/check_single_admin.py": {
+      "old": null,
+      "old_text": null,
+      "new": "bcde700996f12f4011ded01679c21709991b17795c9e7532b6e5c474e8ae2d2f"
+    },
+    "scripts/init_env.py": {
+      "old": "5098a8b340bbb686485f7d20db89a3021a670dc34aedbda74b2fa5a6990392b6",
+      "old_text": "5098a8b340bbb686485f7d20db89a3021a670dc34aedbda74b2fa5a6990392b6",
+      "new": "810c26a939508a2d7ac1e1a0b1acd8f364160528da5984853c8ec98b9c3b3ccc"
+    },
+    "scripts/run_all.py": {
+      "old": "f28c6de4d6626b63b97079e029451b4fb9c754fd2fe7e1577771560722d21478",
+      "old_text": "f28c6de4d6626b63b97079e029451b4fb9c754fd2fe7e1577771560722d21478",
+      "new": "3aa409d905e3dc068e20c87eeceb073fa150492f308a1f3e3ae34bb1f1f4aa16"
+    },
+    "backend/app/api/v1/endpoints/users.py": {
+      "old": "18e7d14f328d06cab0a375c429cb8e6bd6de6d56921e2f69e308ecad478e5f87",
+      "old_text": "0061f9695089557f5b7cd2a0d9951a716af9024926d71330c8ae2b197e104c5c",
+      "new": "25b7a01cf9d6764b9ecee82a6e911970ea951c2edf5c40939bfba8b6e48c00a8"
+    },
+    "backend/app/services/auth/user_service.py": {
+      "old": "22f1a41947fa4d3e2929537adcc9c8430fd8a9931fd8ddecfb992fb83d3efb42",
+      "old_text": "3526920998b2254d1cc9736b11f57f2696b4e35a64af0cc155d8105b345d7be6",
+      "new": "05d2a090847978f917bb1bd12c1d3810ab8d5a9d46d319e5f9164475810c23a5"
+    },
+    "backend/tests/integration/test_management_api.py": {
+      "old": "343e0a521d3d004dd2c18ac4c7f12b361d06bc0ee319d2bd989cc807714b13da",
+      "old_text": "114c8a7e6ea9957d3949fcfbe21eab8fb7d257d8203f562866fd1ef694ff443b",
+      "new": "1a8853de86fff8168766413f11267fa51cb260f36e77ef7534072e563b8dea4a"
+    },
+    "backend/tests/unit/test_member_removal.py": {
+      "old": null,
+      "old_text": null,
+      "new": "4929d071a6a7f4cdc04673690ec73ffb761a60fb36eb88e28b0ecfeeebe33a88"
+    },
+    "docs/MEMBER_REMOVAL.md": {
+      "old": null,
+      "old_text": null,
+      "new": "dfaa2a10ca43e7a7b0badd10a7d03a1863e225cd21b197d2c820f578559ea1c1"
+    },
+    "frontend/dist/assets/index-BOWIBJJv.js": {
+      "old": null,
+      "old_text": null,
+      "new": "eabde68a26b95d24a546e2b3b803eef45aebabefe32163193eec2ea9b2487de4"
+    },
+    "frontend/dist/assets/index-CZQbGQXj.css": {
+      "old": null,
+      "old_text": null,
+      "new": "cc295602bdac130f3259da42ba561b99eb15997ab1fb6241a17a3cd311dd0600"
+    },
+    "backend/app/api/v1/endpoints/learning.py": {
+      "old": "2d694229ddf070de6decc149d2575639105a251535ca048797a570128f4b7e9d",
+      "old_text": "2d694229ddf070de6decc149d2575639105a251535ca048797a570128f4b7e9d",
+      "new": "288a28b6739c8ae954396dd315f4961606a04eb5230b453d07d5cea07149d933"
+    },
+    "backend/app/services/learning/study.py": {
+      "old": null,
+      "old_text": null,
+      "new": "c2a93944a79d75b2373ea0831b81f7e7d800364a51ee00437f9cb63aa08e22f7"
+    },
+    "backend/tests/unit/test_advanced_study.py": {
+      "old": null,
+      "old_text": null,
+      "new": "48bb3dabc7232a8a74e20d769b5985d6d5599b814f08a0afee9fcfed65df95c7"
+    },
+    "docs/ADVANCED_STUDY.md": {
+      "old": null,
+      "old_text": null,
+      "new": "725757335eb1ecf4276bab4b251c502819afdcac998929a60ed680b294d43728"
+    },
+    "frontend/dist/assets/index-D1BfO9Dk.css": {
+      "old": null,
+      "old_text": null,
+      "new": "95655914580e39194154cbed6e9eb44b6ea3637b3a0e6893b82685ed620c272f"
+    },
+    "frontend/dist/assets/index-Kok3MyQT.js": {
+      "old": null,
+      "old_text": null,
+      "new": "b91f45aa563cb951892f5cd86dbc63f2e9b32c54fd41bf379bb4ba3de58828e9"
+    },
+    "frontend/src/Learning.tsx": {
+      "old": "abb9331517b26db95f34ccfe6c15fb6a1f90d22b9970a7e2b194d097f95d3507",
+      "old_text": "abb9331517b26db95f34ccfe6c15fb6a1f90d22b9970a7e2b194d097f95d3507",
+      "new": "a71fe94009ef89d890085c2e22e50adbb3ee30c78ad36db0cc5c7527d939856c"
+    },
+    "frontend/src/Student.tsx": {
+      "old": "d9f23645cc448ac11f8f85f2de86b3aa8e207ac2cc97bb9fc13a815814fd96d3",
+      "old_text": "d9f23645cc448ac11f8f85f2de86b3aa8e207ac2cc97bb9fc13a815814fd96d3",
+      "new": "12b91fbaa2acfa6a92a53faf7d6f0996be1307629f8465db3fdb18d649385e8d"
+    },
+    "frontend/src/StudyTools.tsx": {
+      "old": null,
+      "old_text": null,
+      "new": "121afcc2a899a69bd4935ec887feb4cf771a1dc28dca5db7dfd2984f7fe7ca9c"
+    },
+    "backend/app/analytics/export.py": {
+      "old": null,
+      "old_text": null,
+      "new": "600c3ddcd7c13913cd47acbcbf209fa0c3fa869a7012c8eaacd59e19a86baafc"
+    },
+    "backend/app/analytics/reports.py": {
+      "old": null,
+      "old_text": null,
+      "new": "83623e47d2e3ce492f4d0ed1d68fa4e5b3c215ab0f5bd454a0acd44b24a7aec7"
+    },
+    "backend/app/api/v1/endpoints/portal.py": {
+      "old": "df663f6aacdde8be6dc273b8fb0b186e3dcf1e6cc65d402af32b9a2042dcbb71",
+      "old_text": "df663f6aacdde8be6dc273b8fb0b186e3dcf1e6cc65d402af32b9a2042dcbb71",
+      "new": "c60e02d8498578bd4438a030d2eb97a3771b387a20f4c4636e81fe5ca20a902a"
+    },
+    "backend/tests/unit/test_admin_analytics.py": {
+      "old": null,
+      "old_text": null,
+      "new": "7a3661636e90d16d5ced2d45a5742ded6746db20f4bc15177136a8ef20854e9e"
+    },
+    "docs/ADMIN_ANALYTICS.md": {
+      "old": null,
+      "old_text": null,
+      "new": "b4a788533d2440a88ad2897f2be579a5eaf8dffd609d27341747a70161480302"
+    },
+    "frontend/dist/assets/index-DsnLCKTT.js": {
+      "old": null,
+      "old_text": null,
+      "new": "26fc98ec4e47bbefbf7089c50d0d0ca9ea6633f84eaae66094be94bd410a0d53"
+    },
+    "frontend/dist/assets/index-fb2ZaWnK.css": {
+      "old": null,
+      "old_text": null,
+      "new": "24e3cd76a92cad70651a1ddbfbf1c466588bc45d56e8950496364d521698cdfd"
+    },
+    "frontend/src/Analytics.tsx": {
+      "old": null,
+      "old_text": null,
+      "new": "3621032d2255398e4c70c364cd44d4a2400fcf5fcea1f2e9c4f9ed125a13a497"
+    }
+  }
+}
