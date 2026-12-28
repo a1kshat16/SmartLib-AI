@@ -68,3 +68,7 @@
   behavior must be checked on the installed computer.
 - Quiz scores and flashcard position are session UI state; exported study
   material can be saved as text. They are not stored as database grades.
+
+### Librarian portal update
+
+The previous staff-account restriction is superseded: the launcher still refuses additional administrator roles, while multiple university-scoped librarians are permitted. Added tests for designation, cross-university scope, permission allowlist, role filtering, conversion, and removal. Browser smoke tests and transactional PostgreSQL integration tests are supplied for local execution.

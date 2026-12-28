@@ -1,7 +1,7 @@
 import {useEffect,useState,type FormEvent} from 'react'
 import {Link,Routes,Route,Navigate,useNavigate,useLocation} from 'react-router-dom'
 import {ArrowRight,ShieldCheck,GraduationCap,BookOpen,Sparkles,ScanLine,Mail,LockKeyhole,ArrowLeft,Eye,EyeOff} from 'lucide-react'
-import {getTokens,setTokens,request,post,isStaff,type Profile} from './api'
+import {getTokens,setTokens,request,post,portalHome,type Profile} from './api'
 import {Logo,ErrorBox,Success,FormField,Loading} from './ui'
 import Admin from './Admin'
 import Student from './Student'
@@ -20,10 +20,10 @@ function Login({onLogin}:{onLogin:(p:Profile)=>void}){
  async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError('');try{
    const data=challenge?await post('/auth/login-otp',{challenge_id:challenge,code:otp},false):await post('/auth/login',{identifier,password},false)
    if(data.otp_required){setChallenge(data.challenge_id);setPassword('');setOtp('');return}
-   setTokens(data);onLogin(data.user);navigate(isStaff(data.user)?'/admin':'/user',{replace:true})
+   setTokens(data);onLogin(data.user);navigate(portalHome(data.user),{replace:true})
  }catch(e:any){setError(e.message)}finally{setBusy(false)}}
  return <main className="login-page student-login">
-  <aside className="login-visual"><Logo light/><div className="login-story"><ShieldCheck size={54}/><h1>One library.<br/>One secure sign-in.</h1><p>Students and the administrator use the same entry point. Your account opens the right workspace automatically.</p></div><div className="visual-lines"/><small>SMARTLIB AI · DIGITAL LIBRARY</small></aside>
+  <aside className="login-visual"><Logo light/><div className="login-story"><ShieldCheck size={54}/><h1>One library.<br/>One secure sign-in.</h1><p>Students, librarians and the administrator use the same entry point. Your account opens the right workspace automatically.</p></div><div className="visual-lines"/><small>SMARTLIB AI · DIGITAL LIBRARY</small></aside>
   <div className="login-form-side"><Link className="back-link" to="/"><ArrowLeft size={16}/> Home</Link><div className="login-form"><div className="login-mark">{challenge?<Mail/>:<LockKeyhole/>}</div><h1>{challenge?'Check your email':'Welcome to your library'}</h1><p>{challenge?'Enter your six-digit sign-in code.':'Sign in with your university account.'}</p><ErrorBox message={error}/>
     <form onSubmit={submit}>
      {challenge?<><div className="notice success">Your verification code expires in five minutes. Check your registered email.</div><FormField label="Verification code"><input value={otp} onChange={e=>setOtp(e.target.value.replace(/[^0-9]/g,'').slice(0,6))} inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" required placeholder="000000"/></FormField><button className="btn ghost full" type="button" onClick={()=>{setChallenge('');setOtp('');setError('')}}>Start over / request new code</button></>:
@@ -62,19 +62,21 @@ export default function App(){
  const [profile,setProfile]=useState<Profile|null>(getTokens()?.user||null),[checking,setChecking]=useState(!!getTokens());const navigate=useNavigate()
  useEffect(()=>{let live=true;if(getTokens())request<Profile>('/auth/me').then(p=>{if(live)setProfile(p)}).catch(()=>{if(live){setTokens(null);setProfile(null)}}).finally(()=>{if(live)setChecking(false)});const clear=()=>{setProfile(null);setTokens(null);navigate('/login')};window.addEventListener('smartlib:unauthorized',clear);return()=>{live=false;window.removeEventListener('smartlib:unauthorized',clear)}},[navigate])
  async function logout(){try{if(getTokens())await post('/auth/logout',{refresh_token:getTokens()?.refresh_token})}catch{}setTokens(null);window.location.replace('/login')}
- function portal(admin:boolean){if(checking)return <Loading/>;if(!profile)return <Navigate to="/login" replace/>;if(isStaff(profile)!==admin)return <Navigate to={isStaff(profile)?'/admin':'/user'} replace/>;return admin?<Admin profile={profile} logout={logout}/>:<Student profile={profile} logout={logout}/>}
+ function portal(path:"/admin"|"/librarian"|"/user"){if(checking)return <Loading/>;if(!profile)return <Navigate to="/login" replace/>;const home=portalHome(profile);if(home!==path)return <Navigate to={home} replace/>;return path==="/user"?<Student profile={profile} logout={logout}/>:<Admin key={path} profile={profile} logout={logout} librarian={path==="/librarian"}/>}
  return <Routes>
   <Route path="/" element={<Landing/>}/>
-  <Route path="/login" element={checking?<Loading/>:profile?<Navigate to={isStaff(profile)?'/admin':'/user'} replace/>:<Login onLogin={setProfile}/>}/>
+  <Route path="/login" element={checking?<Loading/>:profile?<Navigate to={portalHome(profile)} replace/>:<Login onLogin={setProfile}/>}/>
   <Route path="/register" element={<Registration/>}/>
   <Route path="/admin/login" element={<Navigate to="/login" replace/>}/>
+  <Route path="/librarian/login" element={<Navigate to="/login" replace/>}/>
   <Route path="/user/login" element={<Navigate to="/login" replace/>}/>
   <Route path="/forgot-password" element={<AccountEmail key="forgot" mode="forgot"/>}/>
   <Route path="/reset-password" element={<AccountEmail key="reset" mode="reset"/>}/>
   <Route path="/verify-email" element={<AccountEmail key="verify" mode="verify"/>}/>
   <Route path="/verify-registration" element={<AccountEmail key="register" mode="register"/>}/>
-  <Route path="/admin/*" element={portal(true)}/>
-  <Route path="/user/*" element={portal(false)}/>
+  <Route path="/admin/*" element={portal("/admin")}/>
+  <Route path="/librarian/*" element={portal("/librarian")}/>
+  <Route path="/user/*" element={portal("/user")}/>
   <Route path="*" element={<Navigate to="/" replace/>}/>
  </Routes>
 }

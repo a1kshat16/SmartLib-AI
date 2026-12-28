@@ -14,7 +14,7 @@
     "README.md": {
       "old": "9a7d2eaf474bc99179b3898a52b65eedc4a5faf8f981e270c3ca0462901b56f4",
       "old_text": "9a7d2eaf474bc99179b3898a52b65eedc4a5faf8f981e270c3ca0462901b56f4",
-      "new": "00c65553b6b3fa8983f3550962697e044c82b5cc3fff435d6e63d21dc0fdff10"
+      "new": "408592bebfa800a7c2c1c75406e79d58abbd08bd9961300194a80b8126ad3b84"
     },
     "backend/app/api/v1/endpoints/registration.py": {
       "old": null,
@@ -29,7 +29,7 @@
     "backend/app/core/authorization.py": {
       "old": "bf1209171f38f7cead8bb805f5f42e2a71bed3f50444dffdc8da39cfe64ad4cc",
       "old_text": "a695a4b96bab7e6eb9d6d6ff428fab454ba309875020d0ea6c84f2859aae01da",
-      "new": "4c3d26aebda196e058155ac6f019916b4a3995eab12eece51a733c4e048bbd4e"
+      "new": "461280249d08b1029285083a20d7b726817bb174dc955b4581fd58742ebff3f2"
     },
     "backend/app/core/config.py": {
       "old": "e7bcd70400e036d25172266fcd4c40916db7acefb5c3301e64531ece947c9bcb",
@@ -49,12 +49,12 @@
     "backend/tests/unit/test_account_upgrade.py": {
       "old": null,
       "old_text": null,
-      "new": "9cf33ec28750fc2eff5606969029c8c477bb109fb1261acb14a17d0f77f3acc7"
+      "new": "8e8eeebf5dfbc73af4f609cbd8d50bcb5029304ce1220d591e5c681a17789824"
     },
     "docs/ACCOUNT_UPGRADE.md": {
       "old": null,
       "old_text": null,
-      "new": "7af49d912c69051890a1506177350985c021107717a977980618ebb10c5e69ae"
+      "new": "0f71488c15fc0ccaf2fddbbe977e228357633f023d9886f5319615a195166b4d"
     },
     "docs/API_REFERENCE.md": {
       "old": "b5340a75a0911e0081caa443060cf3a7df1c1205b2deeed166867adb9ac1bd45",
@@ -64,7 +64,7 @@
     "docs/ARCHITECTURE.md": {
       "old": "47176c82ca4765acc58a5921c67a1624d51ff3628aabfece4aaca3d4044fd703",
       "old_text": "47176c82ca4765acc58a5921c67a1624d51ff3628aabfece4aaca3d4044fd703",
-      "new": "e6898328e225ed8cf509bd3d0376c6c43578851fe009cf279e28d2dae1eb3723"
+      "new": "1e7539db9c4e1613cdb3c1cd6a0c87af142b4e961f166834a6dfde59f8734596"
     },
     "docs/MOBILE.md": {
       "old": "4549b18f8d93aafca57a6834678dc511bb2925e97d7f4e2e1df3e9ef7e423eff",
@@ -74,7 +74,7 @@
     "docs/VERIFICATION.md": {
       "old": "01df4b75ed3469ae2560a7859ac5bda91838e45058216d3305fa1be3c55fcd91",
       "old_text": "01df4b75ed3469ae2560a7859ac5bda91838e45058216d3305fa1be3c55fcd91",
-      "new": "a886b6cbac4e4199eadeaaabce102845bdd223f472ccf84c27f353b547ef0ac3"
+      "new": "ad3fb952502cd633b2adcd2db59a887416630faa1981cb91fa857fa5ae47eec1"
     },
     "frontend/dist/assets/index-1LfzRTDf.css": {
       "old": null,
@@ -89,42 +89,42 @@
     "frontend/dist/index.html": {
       "old": "a6726aff13ce050389e9c9d8401f2687fb6815deaa4b23766fa4515e8fede1fe",
       "old_text": "a6726aff13ce050389e9c9d8401f2687fb6815deaa4b23766fa4515e8fede1fe",
-      "new": "1f736e0cf8e153d528a093dc402f8232cc2eeed1729a2b71ce045b17450f1d89"
+      "new": "92b5e06ccc707bc6108baf85a0c4fa5c3081fc63f97c3038ea69355b221dd60e"
     },
     "frontend/src/Admin.tsx": {
       "old": "20af4dc49a99f1864dca0f42bb68be7b62341857fec2f59b12fc6cf4564312ac",
       "old_text": "20af4dc49a99f1864dca0f42bb68be7b62341857fec2f59b12fc6cf4564312ac",
-      "new": "d15a772f1c46154bc9d04ea137851027b2afe35290ae7100c5e3c2a5923fd439"
+      "new": "68caab4452517de46fcb8e64ba6a7806dc0eac8fa5e7034850255d01083db1b2"
     },
     "frontend/src/App.tsx": {
       "old": "062772484b685e9e3a76dbbe49e9d3d2f0eab1e48a7b6f404196532233ed5b09",
       "old_text": "062772484b685e9e3a76dbbe49e9d3d2f0eab1e48a7b6f404196532233ed5b09",
-      "new": "7333fdcb98a47dbcf27d353571d576f6e9efc6c687a221ad24ecdec02fe3257a"
+      "new": "ff54cdf1c98b6b5703818cc7b75ffda467db344c1f14edd31a4125849120d702"
     },
     "frontend/src/api.ts": {
       "old": "7f844420076beecc79363f55991d96e5aeba4c6f0589df6a5a7ff0bcea8a0ca1",
       "old_text": "7f844420076beecc79363f55991d96e5aeba4c6f0589df6a5a7ff0bcea8a0ca1",
-      "new": "9b92bf792f671d4af395439085fb31eb2d67341645a895e2377b066fd7867c21"
+      "new": "d9b1811f8a2dcd6c572b0312147f2bd5c8a56ce93120b416e55a8f618fcdbe4b"
     },
     "frontend/src/style.css": {
       "old": "1551797e2e36ca1f0c46f577bf9b33c00644467d8d005569017a5e86dd055671",
       "old_text": "1551797e2e36ca1f0c46f577bf9b33c00644467d8d005569017a5e86dd055671",
-      "new": "8906f64bcb8133319d817ec61534f340c8bb1584abb9191179f63d6c2297d01d"
+      "new": "00bda3a1f1ed7bdd44db08bea901642bf10056d77aa437c3d663c56066f219e7"
     },
     "frontend/tests/ui_smoke.py": {
       "old": "80e7e94b7ca15c802caa1387d405ad43fce1d63034de8587a0de6f47a6e6a1ad",
       "old_text": "80e7e94b7ca15c802caa1387d405ad43fce1d63034de8587a0de6f47a6e6a1ad",
-      "new": "498881e35fd9ac8f9c03dcb4b82185bab5063c37eaed0ae01ccbd50e5b624615"
+      "new": "73a5ee60ab7909279269b57d38472c094ce406f1670ced765b21f1bb213e3fca"
     },
     "postman/SmartLib_OpenAPI.json": {
       "old": "2c6b5ffa94bc601c4cb8600570b2ab798a606888abbb9a0984dde0d696ffd9fc",
       "old_text": "2c6b5ffa94bc601c4cb8600570b2ab798a606888abbb9a0984dde0d696ffd9fc",
-      "new": "9fd859fe47e3b51921e2770b8fbabb61aa00bdcc9fabbaa577c92f25e70c3d76"
+      "new": "016420cef67e7872ed0aa99935357cd42125663c74a35cb02230c509ac72a38d"
     },
     "scripts/check_single_admin.py": {
       "old": null,
       "old_text": null,
-      "new": "bcde700996f12f4011ded01679c21709991b17795c9e7532b6e5c474e8ae2d2f"
+      "new": "bad3a0d09452c400d347d1ade1e8bf1ed08e2a60d110eda39fda51ec8c11be3b"
     },
     "scripts/init_env.py": {
       "old": "5098a8b340bbb686485f7d20db89a3021a670dc34aedbda74b2fa5a6990392b6",
@@ -139,27 +139,27 @@
     "backend/app/api/v1/endpoints/users.py": {
       "old": "18e7d14f328d06cab0a375c429cb8e6bd6de6d56921e2f69e308ecad478e5f87",
       "old_text": "0061f9695089557f5b7cd2a0d9951a716af9024926d71330c8ae2b197e104c5c",
-      "new": "25b7a01cf9d6764b9ecee82a6e911970ea951c2edf5c40939bfba8b6e48c00a8"
+      "new": "1f150e6afe38333eee66f2272db1d71aad2c8a262eaa34c0d1b7e6c0267cca8b"
     },
     "backend/app/services/auth/user_service.py": {
       "old": "22f1a41947fa4d3e2929537adcc9c8430fd8a9931fd8ddecfb992fb83d3efb42",
       "old_text": "3526920998b2254d1cc9736b11f57f2696b4e35a64af0cc155d8105b345d7be6",
-      "new": "05d2a090847978f917bb1bd12c1d3810ab8d5a9d46d319e5f9164475810c23a5"
+      "new": "8644ea5c63cddb9d3f7c58c4f7deecbe58b00c512f550182a947a9a77a1ecac2"
     },
     "backend/tests/integration/test_management_api.py": {
       "old": "343e0a521d3d004dd2c18ac4c7f12b361d06bc0ee319d2bd989cc807714b13da",
       "old_text": "114c8a7e6ea9957d3949fcfbe21eab8fb7d257d8203f562866fd1ef694ff443b",
-      "new": "1a8853de86fff8168766413f11267fa51cb260f36e77ef7534072e563b8dea4a"
+      "new": "5df271de6e98bb48777b83a2b656e5c3c23bf1014fa4b4eb3b65c694f4b54e97"
     },
     "backend/tests/unit/test_member_removal.py": {
       "old": null,
       "old_text": null,
-      "new": "4929d071a6a7f4cdc04673690ec73ffb761a60fb36eb88e28b0ecfeeebe33a88"
+      "new": "4f439e269b55066e97063b40ab437320b09af54e01633bc67f5a52cdb9b967e9"
     },
     "docs/MEMBER_REMOVAL.md": {
       "old": null,
       "old_text": null,
-      "new": "dfaa2a10ca43e7a7b0badd10a7d03a1863e225cd21b197d2c820f578559ea1c1"
+      "new": "0eb02c0a506389299e030ab65b18b731ce210e8af2503e01695a9aef9cc0d165"
     },
     "frontend/dist/assets/index-BOWIBJJv.js": {
       "old": null,
@@ -255,6 +255,36 @@
       "old": null,
       "old_text": null,
       "new": "3621032d2255398e4c70c364cd44d4a2400fcf5fcea1f2e9c4f9ed125a13a497"
+    },
+    "backend/app/core/permissions.py": {
+      "old": "bd01cd59541154c3dfa4ab5673cd4c52739762c6379ff716953111b535d7652e",
+      "old_text": "c1238e991a05fda04353e9b831734b69a4412ce1425f0158f7d626ca0a8a2d3e",
+      "new": "5fc31165546b3ed7e7a20da0a477205ba754c3c736e2fcbd8e280c630ad67067"
+    },
+    "backend/app/repositories/role_repository.py": {
+      "old": "222d72c2f40301cfc3e47f725793b0b49c8cf8daf8d567bbdcc4adb12645a26e",
+      "old_text": "3f260f51a29052d2386902f410054af3c4dee430f42c0ae7d0e0b82623d57a60",
+      "new": "ea5f4a7dff37d51e9f122095d64a2de048a6496ab90f378f5117399c3aa3f00d"
+    },
+    "backend/tests/unit/test_librarian_portal.py": {
+      "old": null,
+      "old_text": null,
+      "new": "ffefbfc43bade92b0942a311193cfa1db206c645fa9ae8afbf1a807b7e04d1fd"
+    },
+    "docs/LIBRARIAN_PORTAL.md": {
+      "old": null,
+      "old_text": null,
+      "new": "f4fbe10181d1feb85005b3ae75928fcd612e6467a6bfdccd43cc588afb5ab1c6"
+    },
+    "frontend/dist/assets/index-BRJN4aO4.js": {
+      "old": null,
+      "old_text": null,
+      "new": "33ccdcf08b99098e8007d52520bab0ab9c526c264cc02674ab0c4bada9942b7f"
+    },
+    "frontend/dist/assets/index-TkbhzcK3.css": {
+      "old": null,
+      "old_text": null,
+      "new": "89fe3eac13009cfd5945a219e266fe882fd0247c727c11f67d7507d2f6e39e6f"
     }
   }
 }

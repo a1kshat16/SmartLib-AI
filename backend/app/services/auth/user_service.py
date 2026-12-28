@@ -179,6 +179,7 @@ class UserService:
         page: int = 1,
         page_size: int = 20,
         search: str | None = None,
+        role: str | None = None,
     ):
         self.auth.require_permission(actor, "user.read")
 
@@ -187,6 +188,17 @@ class UserService:
         if not self.auth.is_super_admin(actor):
             self.auth.require_university(actor, actor.university_id)
             filters.append(User.university_id == actor.university_id)
+
+        if role:
+            roles = TABLES["roles"]
+            assignments = TABLES["user_roles"]
+            filters.append(
+                User.id.in_(
+                    select(assignments.c.user_id)
+                    .join(roles, assignments.c.role_id == roles.c.id)
+                    .where(roles.c.code == role, roles.c.is_active.is_(True))
+                )
+            )
 
         if search:
             pattern = f"%{search.strip()}%"
@@ -285,7 +297,9 @@ class UserService:
         """Remove access without destroying linked circulation and audit records."""
         self.auth.require_permission(actor, "user.manage")
         if not self.auth.is_super_admin(actor):
-            raise AuthorizationError("Only the SmartLib administrator can remove members")
+            raise AuthorizationError(
+                "Only the SmartLib administrator can remove members"
+            )
 
         # Serialize removal with issue/reservation operations, which lock the
         # same borrower row before checking availability.
@@ -298,17 +312,17 @@ class UserService:
         if user is None:
             raise ResourceNotFoundError("User not found")
         self.auth.require_user_management(actor, user)
-        if (
-            user.username.lower() == "smartlib_admin"
-            or {"super_admin", "university_admin", "librarian"}.intersection(
-                self.roles.get_user_roles(user.id)
-            )
-        ):
+        if user.username.lower() == "smartlib_admin" or {
+            "super_admin",
+            "university_admin",
+        }.intersection(self.roles.get_user_roles(user.id)):
             raise AuthorizationError("The administrator account cannot be removed")
 
         circulation = CirculationRepository(self.db)
         if circulation.count_active_loans(user.id):
-            raise ConflictError("Return or settle all active loans before removing this member.")
+            raise ConflictError(
+                "Return or settle all active loans before removing this member."
+            )
         reservations = TABLES["reservations"]
         if self.db.scalar(
             select(reservations.c.id)
@@ -318,7 +332,9 @@ class UserService:
             )
             .limit(1)
         ):
-            raise ConflictError("Cancel active reservations before removing this member.")
+            raise ConflictError(
+                "Cancel active reservations before removing this member."
+            )
         if circulation.get_outstanding_fine(user.id) > 0:
             raise ConflictError("Settle outstanding fines before removing this member.")
 
@@ -345,6 +361,17 @@ class UserService:
 
         self.auth.require_user_management(actor, user)
         self.auth.require_role_assignment(actor, role)
+        if role == "librarian":
+            if user.university_id is None:
+                raise ValidationError("Librarians must belong to a university.")
+            universities = TABLES["universities"]
+            if not self.db.scalar(
+                select(universities.c.id).where(
+                    universities.c.id == user.university_id,
+                    universities.c.is_active.is_(True),
+                )
+            ):
+                raise ValidationError("Librarians must belong to an active university.")
 
         previous_roles = self.roles.get_user_roles(user.id)
 

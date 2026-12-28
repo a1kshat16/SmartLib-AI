@@ -1,5 +1,7 @@
 # Account upgrade — existing installation (no database reset)
 
+For the later librarian update see [Librarian portal](LIBRARIAN_PORTAL.md), which supersedes the original two-dashboard staff restriction below.
+
 This release adds a shared sign-in page, verified student registration, email OTP
 login, and an application-level single-administrator policy. It keeps the two
 authorized dashboards separate. Existing user passwords, uploaded files, books,

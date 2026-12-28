@@ -23,10 +23,14 @@ BOOK = {"id": "book-1", "title": "Introduction to Python Programming", "authors"
 ADMIN = {"id": "admin", "username": "smartlib_admin", "full_name": "SmartLib Administrator",
          "email": "admin@example.com", "university_id": "uni-1", "roles": ["super_admin"],
          "permissions": ["analytics.read", "report.export", "book.read", "book.create", "book.update", "book.delete",
-          "user.read", "user.manage", "inventory.manage", "loan.manage", "reservation.manage",
+          "user.read", "user.manage", "inventory.manage", "loan.manage", "reservation.manage", "university.manage",
           "fine.manage", "system.manage", "ai.chat"], "is_verified": True}
 STUDENT = {**ADMIN, "id": "student", "username": "demo_student", "full_name": "Demo Student",
            "roles": ["student"], "permissions": ["book.read", "loan.read", "ai.chat", "reservation.create"]}
+LIBRARIAN = {**ADMIN, "id":"librarian-1", "username":"demo_librarian", "full_name":"Demo Librarian",
+             "email":"librarian@example.com", "roles":["librarian"],
+             "permissions":["analytics.read","report.export","book.read","book.create","book.update",
+                 "user.read","inventory.manage","loan.manage","reservation.manage","fine.manage","ai.chat"]}
 DOCUMENT = {"id": "scan-one", "title": "Saved scan", "pages": 1, "visibility": "private",
             "mime_type": "image/jpeg", "filename": "scan.jpg"}
 ANALYSIS = {"summary": "A page-specific example summary", "key_points": ["One source page"],
@@ -58,7 +62,7 @@ with sync_playwright() as p:
         endpoint = path.removeprefix("/api/v1")
         if endpoint == "/auth/login":
             payload = r.request.post_data_json
-            state["user"] = ADMIN if payload["identifier"]=="smartlib_admin" else STUDENT
+            state["user"] = ADMIN if payload["identifier"]=="smartlib_admin" else LIBRARIAN if payload["identifier"]=="demo_librarian" else STUDENT
             data={"otp_required":True,"challenge_id":"mock-challenge","expires_in":300}
         elif endpoint == "/auth/login-otp":
             if r.request.post_data_json["code"] != "123456":
@@ -72,8 +76,17 @@ with sync_playwright() as p:
             data={"message":"Student account created and email verified. Sign in to receive your OTP."}
         elif endpoint == "/auth/me": data=state["user"]
         elif endpoint == "/auth/logout": data={"message":"Logged out"}
+        elif endpoint == "/universities":
+            data=listing([{"id":"uni-1","name":"Demo University"}])
         elif endpoint == "/users" and method == "GET":
-            data=listing(state["members"])
+            role=parse_qs(urlparse(r.request.url).query).get("role",[""])[0]
+            data=listing([m for m in state["members"] if not role or role in m["roles"]])
+        elif endpoint == "/users" and method == "POST":
+            assert state["user"]["roles"] == ["super_admin"]
+            payload=r.request.post_data_json
+            assert payload["role"] == "librarian" and payload["university_id"]=="uni-1"
+            state["members"].append(LIBRARIAN)
+            data=LIBRARIAN
         elif endpoint == "/users/student" and method == "DELETE":
             state["remove_calls"] += 1
             if state["block_remove"]:
@@ -202,6 +215,34 @@ with sync_playwright() as p:
     assert state["remove_calls"] == 2 and len(state["members"]) == 1
     # Restore mock data only so subsequent unrelated student smoke tests can run.
     state["members"] = [ADMIN, STUDENT]
+    page.get_by_role("link",name="Librarians",exact=True).click()
+    page.get_by_role("button",name="Create",exact=True).click()
+    page.get_by_label("University",exact=True).select_option("uni-1")
+    page.get_by_label("Full name",exact=True).fill("Demo Librarian")
+    page.get_by_label("Username",exact=True).fill("demo_librarian")
+    page.get_by_label("Email",exact=True).fill("librarian@example.com")
+    page.get_by_label("Temporary password (12+ characters)",exact=True).fill("example-password")
+    page.get_by_role("button",name="Confirm",exact=True).click()
+    page.get_by_text("demo_librarian",exact=True).wait_for()
+    page.get_by_role("button",name="Sign out").last.click()
+    page.get_by_role("heading",name="Welcome to your library").wait_for()
+    page.get_by_label("Username or email").fill("demo_librarian")
+    page.get_by_label("Password",exact=True).fill("example-password")
+    page.get_by_role("button",name="Sign in",exact=True).click()
+    page.get_by_label("Verification code").fill("123456")
+    page.get_by_role("button",name="Verify and sign in").click()
+    page.wait_for_url(ORIGIN+"/librarian")
+    page.get_by_text("LIBRARIAN WORKSPACE",exact=True).wait_for()
+    assert page.get_by_role("link",name="Librarians",exact=True).count()==0
+    assert page.get_by_role("link",name="Email centre",exact=True).count()==0
+    assert page.get_by_role("link",name="Policies",exact=True).count()==0
+    page.get_by_role("link",name="Members",exact=True).click()
+    page.get_by_text("demo_student",exact=True).wait_for()
+    assert page.get_by_role("button",name="Create",exact=True).count()==0
+    assert page.get_by_role("button",name="Remove member",exact=True).count()==0
+    page.goto(ORIGIN+"/admin")
+    page.wait_for_url(ORIGIN+"/librarian")
+    page.screenshot(path=str(SCREENSHOTS / "smartlib-librarian.png"))
     page.get_by_role("button",name="Sign out").last.click()
     page.get_by_role("heading",name="Welcome to your library").wait_for()
     page.get_by_label("Username or email").fill("demo_student")

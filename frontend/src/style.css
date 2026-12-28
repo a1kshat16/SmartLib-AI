@@ -107,3 +107,7 @@
 .analytics-note{font-size:12px;line-height:1.6}.analytics-page .table-wrap td{overflow-wrap:anywhere}
 @media(max-width:900px){.analytics-pair{grid-template-columns:1fr}}
 @media(max-width:600px){.analytics-filters .field{flex:1 1 100%;min-width:0}.analytics-filters>.btn{width:100%;justify-content:center}.analytics-export>div{width:100%}.analytics-export .btn{flex:1;justify-content:center}}
+
+/* Librarian work area: same mobile-compatible controls, separate identity. */
+.librarian-shell .admin-sidebar{background:#143b42}
+.librarian-shell .nav-item.selected{background:#22565d;color:#fff}

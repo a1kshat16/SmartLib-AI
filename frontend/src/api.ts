@@ -34,3 +34,5 @@ export function rows(data:any):Row[]{return Array.isArray(data)?data:data?.items
 export const date=(x:any)=>x?new Date(x).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'—'
 export const rupee=(n:any)=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(Number(n)||0)
 export const isStaff=(p:Profile)=>p.roles.some(r=>['super_admin','university_admin','librarian'].includes(r))
+
+export const portalHome=(p:Profile):"/admin"|"/librarian"|"/user"=>p.roles.some(r=>["super_admin","university_admin"].includes(r))?"/admin":p.roles.includes("librarian")?"/librarian":"/user"

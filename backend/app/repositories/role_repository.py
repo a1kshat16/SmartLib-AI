@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 import backend.app.models  # noqa: F401
+from backend.app.core.permissions import LIBRARIAN_PERMISSIONS
 from backend.app.database.base import Base
 
 TABLES = Base.metadata.tables
@@ -60,7 +61,11 @@ class RoleRepository:
             .order_by(permissions.c.code)
         )
 
-        return list(self.db.scalars(statement).all())
+        grants = list(self.db.scalars(statement).all())
+        role_codes = self.get_user_roles(user_id)
+        if "librarian" in role_codes and "super_admin" not in role_codes:
+            return [grant for grant in grants if grant in LIBRARIAN_PERMISSIONS]
+        return grants
 
     def has_permission(
         self,

@@ -52,7 +52,6 @@ LIBRARIAN_PERMISSIONS = STUDENT_PERMISSIONS | {
     "user.read",
     "book.create",
     "book.update",
-    "book.delete",
     "inventory.manage",
     "loan.manage",
     "reservation.manage",

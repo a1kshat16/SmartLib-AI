@@ -1,3 +1,4 @@
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Query, Response
@@ -32,8 +33,10 @@ def list_users(
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     search: str | None = Query(default=None, max_length=100),
+    role: Literal["super_admin", "university_admin", "librarian", "student", "faculty"]
+    | None = None,
 ):
-    return UserService(db).list_users(actor, page, page_size, search)
+    return UserService(db).list_users(actor, page, page_size, search, role)
 
 
 @router.get("/{user_id}", response_model=UserResponse)

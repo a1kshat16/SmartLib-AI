@@ -373,6 +373,29 @@
               ],
               "title": "Search"
             }
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "super_admin",
+                    "university_admin",
+                    "librarian",
+                    "student",
+                    "faculty"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role"
+            }
           }
         ],
         "responses": {
@@ -6333,6 +6356,98 @@
         ]
       }
     },
+    "/api/v1/learning/study": {
+      "post": {
+        "tags": [
+          "Digital Library and AI"
+        ],
+        "summary": "Study",
+        "operationId": "study_api_v1_learning_study_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StudyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StudyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/learning/recommendations": {
+      "post": {
+        "tags": [
+          "Digital Library and AI"
+        ],
+        "summary": "Recommendations",
+        "operationId": "recommendations_api_v1_learning_recommendations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecommendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecommendResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
     "/api/v1/learning/documents": {
       "get": {
         "tags": [
@@ -6796,6 +6911,159 @@
         ]
       }
     },
+    "/api/v1/portal/admin-analytics": {
+      "get": {
+        "tags": [
+          "Portal Dashboards and Notifications"
+        ],
+        "summary": "Admin Analytics",
+        "operationId": "admin_analytics_api_v1_portal_admin_analytics_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/portal/admin-analytics/export/{file_format}": {
+      "get": {
+        "tags": [
+          "Portal Dashboards and Notifications"
+        ],
+        "summary": "Admin Analytics Export",
+        "operationId": "admin_analytics_export_api_v1_portal_admin_analytics_export__file_format__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "file_format",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "xlsx",
+                "pdf"
+              ],
+              "type": "string",
+              "title": "File Format"
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Start"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "End"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/portal/my-loans": {
       "get": {
         "tags": [
@@ -6977,98 +7245,6 @@
             }
           }
         }
-      }
-    },
-    "/api/v1/learning/study": {
-      "post": {
-        "tags": [
-          "Digital Library and AI"
-        ],
-        "summary": "Study",
-        "operationId": "study_api_v1_learning_study_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/StudyRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/StudyResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
-      }
-    },
-    "/api/v1/learning/recommendations": {
-      "post": {
-        "tags": [
-          "Digital Library and AI"
-        ],
-        "summary": "Recommendations",
-        "operationId": "recommendations_api_v1_learning_recommendations_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RecommendRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/RecommendResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "HTTPBearer": []
-          }
-        ]
       }
     }
   },
@@ -9730,6 +9906,40 @@
         ],
         "title": "FineWaiver"
       },
+      "FlashcardItem": {
+        "properties": {
+          "source_number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Number"
+          },
+          "front": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 2,
+            "title": "Front"
+          },
+          "back": {
+            "type": "string",
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Back"
+          }
+        },
+        "type": "object",
+        "required": [
+          "front",
+          "back"
+        ],
+        "title": "FlashcardItem"
+      },
       "Forgot": {
         "properties": {
           "identifier": {
@@ -10420,6 +10630,33 @@
           "message"
         ],
         "title": "MessageResponse"
+      },
+      "NoteItem": {
+        "properties": {
+          "source_number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Number"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 1500,
+            "minLength": 1,
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "NoteItem"
       },
       "PaginatedResponse_AuthorResponse_": {
         "properties": {
@@ -11318,6 +11555,57 @@
         "type": "object",
         "title": "PublisherUpdate"
       },
+      "QuizItem": {
+        "properties": {
+          "source_number": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Number"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 2,
+            "title": "Question"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Options"
+          },
+          "correct_index": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 0.0,
+            "title": "Correct Index"
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 1200,
+            "minLength": 1,
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "options",
+          "correct_index",
+          "explanation"
+        ],
+        "title": "QuizItem"
+      },
       "ReadinessResponse": {
         "properties": {
           "status": {
@@ -11346,6 +11634,220 @@
           "timestamp"
         ],
         "title": "ReadinessResponse"
+      },
+      "RecommendRequest": {
+        "properties": {
+          "topic": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Topic"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "English",
+              "Hindi"
+            ],
+            "title": "Language",
+            "default": "English"
+          },
+          "available_only": {
+            "type": "boolean",
+            "title": "Available Only",
+            "default": false
+          },
+          "cloud_consent": {
+            "type": "boolean",
+            "title": "Cloud Consent",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "topic"
+        ],
+        "title": "RecommendRequest"
+      },
+      "RecommendResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RecommendedBook"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "ranked_by": {
+            "type": "string",
+            "enum": [
+              "ai",
+              "catalogue"
+            ],
+            "title": "Ranked By"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "ranked_by",
+          "model",
+          "warning"
+        ],
+        "title": "RecommendResponse"
+      },
+      "RecommendedBook": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "university_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "University Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "isbn10": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Isbn10"
+          },
+          "isbn13": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Isbn13"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "publication_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publication Year"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
+          },
+          "publisher_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Publisher Id"
+          },
+          "is_reference_only": {
+            "type": "boolean",
+            "title": "Is Reference Only"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authors"
+          },
+          "available_copies": {
+            "type": "integer",
+            "title": "Available Copies"
+          },
+          "total_copies": {
+            "type": "integer",
+            "title": "Total Copies"
+          },
+          "relevance": {
+            "type": "number",
+            "title": "Relevance"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "university_id",
+          "title",
+          "subtitle",
+          "isbn10",
+          "isbn13",
+          "language",
+          "publication_year",
+          "category_id",
+          "publisher_id",
+          "is_reference_only",
+          "authors",
+          "available_copies",
+          "total_copies",
+          "relevance",
+          "reason"
+        ],
+        "title": "RecommendedBook"
       },
       "RefreshTokenRequest": {
         "properties": {
@@ -12015,6 +12517,245 @@
         "additionalProperties": false,
         "type": "object",
         "title": "ShelfUpdate"
+      },
+      "SourcePassage": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "title",
+          "page",
+          "excerpt"
+        ],
+        "title": "SourcePassage"
+      },
+      "StudyRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "quiz",
+              "flashcards",
+              "notes"
+            ],
+            "title": "Mode"
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "focus": {
+            "type": "string",
+            "maxLength": 250,
+            "title": "Focus",
+            "default": ""
+          },
+          "quantity": {
+            "type": "integer",
+            "enum": [
+              3,
+              5,
+              8
+            ],
+            "title": "Quantity",
+            "default": 5
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "intermediate",
+              "exam"
+            ],
+            "title": "Difficulty",
+            "default": "intermediate"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "English",
+              "Hindi"
+            ],
+            "title": "Language",
+            "default": "English"
+          },
+          "cloud_consent": {
+            "type": "boolean",
+            "title": "Cloud Consent",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "StudyRequest"
+      },
+      "StudyResponse": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "quiz",
+              "flashcards",
+              "notes"
+            ],
+            "title": "Mode"
+          },
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/QuizItem"
+                },
+                {
+                  "$ref": "#/components/schemas/FlashcardItem"
+                },
+                {
+                  "$ref": "#/components/schemas/NoteItem"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning"
+          },
+          "coverage_warning": {
+            "type": "string",
+            "title": "Coverage Warning"
+          },
+          "document_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Id"
+          },
+          "document_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Title"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "focus": {
+            "type": "string",
+            "title": "Focus"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "English",
+              "Hindi"
+            ],
+            "title": "Language"
+          },
+          "difficulty": {
+            "type": "string",
+            "title": "Difficulty"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourcePassage"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "items",
+          "warning",
+          "coverage_warning",
+          "focus",
+          "language",
+          "difficulty",
+          "sources",
+          "provider",
+          "model"
+        ],
+        "title": "StudyResponse"
       },
       "SystemInfoResponse": {
         "properties": {
@@ -12870,571 +13611,6 @@
           "code"
         ],
         "title": "VerifyLoginOTP"
-      },
-      "FlashcardItem": {
-        "properties": {
-          "source_number": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Number"
-          },
-          "front": {
-            "type": "string",
-            "maxLength": 500,
-            "minLength": 2,
-            "title": "Front"
-          },
-          "back": {
-            "type": "string",
-            "maxLength": 1500,
-            "minLength": 1,
-            "title": "Back"
-          }
-        },
-        "type": "object",
-        "required": [
-          "front",
-          "back"
-        ],
-        "title": "FlashcardItem"
-      },
-      "NoteItem": {
-        "properties": {
-          "source_number": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Number"
-          },
-          "text": {
-            "type": "string",
-            "maxLength": 1500,
-            "minLength": 1,
-            "title": "Text"
-          }
-        },
-        "type": "object",
-        "required": [
-          "text"
-        ],
-        "title": "NoteItem"
-      },
-      "QuizItem": {
-        "properties": {
-          "source_number": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Number"
-          },
-          "question": {
-            "type": "string",
-            "maxLength": 600,
-            "minLength": 2,
-            "title": "Question"
-          },
-          "options": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 4,
-            "minItems": 4,
-            "title": "Options"
-          },
-          "correct_index": {
-            "type": "integer",
-            "maximum": 3.0,
-            "minimum": 0.0,
-            "title": "Correct Index"
-          },
-          "explanation": {
-            "type": "string",
-            "maxLength": 1200,
-            "minLength": 1,
-            "title": "Explanation"
-          }
-        },
-        "type": "object",
-        "required": [
-          "question",
-          "options",
-          "correct_index",
-          "explanation"
-        ],
-        "title": "QuizItem"
-      },
-      "RecommendRequest": {
-        "properties": {
-          "topic": {
-            "type": "string",
-            "maxLength": 120,
-            "minLength": 2,
-            "title": "Topic"
-          },
-          "language": {
-            "type": "string",
-            "enum": [
-              "English",
-              "Hindi"
-            ],
-            "title": "Language",
-            "default": "English"
-          },
-          "available_only": {
-            "type": "boolean",
-            "title": "Available Only",
-            "default": false
-          },
-          "cloud_consent": {
-            "type": "boolean",
-            "title": "Cloud Consent",
-            "default": false
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "topic"
-        ],
-        "title": "RecommendRequest"
-      },
-      "RecommendResponse": {
-        "properties": {
-          "items": {
-            "items": {
-              "$ref": "#/components/schemas/RecommendedBook"
-            },
-            "type": "array",
-            "title": "Items"
-          },
-          "ranked_by": {
-            "type": "string",
-            "enum": [
-              "ai",
-              "catalogue"
-            ],
-            "title": "Ranked By"
-          },
-          "model": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Model"
-          },
-          "warning": {
-            "type": "string",
-            "title": "Warning"
-          }
-        },
-        "type": "object",
-        "required": [
-          "items",
-          "ranked_by",
-          "model",
-          "warning"
-        ],
-        "title": "RecommendResponse"
-      },
-      "RecommendedBook": {
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "Id"
-          },
-          "university_id": {
-            "type": "string",
-            "format": "uuid",
-            "title": "University Id"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "subtitle": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Subtitle"
-          },
-          "isbn10": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Isbn10"
-          },
-          "isbn13": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Isbn13"
-          },
-          "language": {
-            "type": "string",
-            "title": "Language"
-          },
-          "publication_year": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Publication Year"
-          },
-          "category_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Category Id"
-          },
-          "publisher_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Publisher Id"
-          },
-          "is_reference_only": {
-            "type": "boolean",
-            "title": "Is Reference Only"
-          },
-          "authors": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Authors"
-          },
-          "available_copies": {
-            "type": "integer",
-            "title": "Available Copies"
-          },
-          "total_copies": {
-            "type": "integer",
-            "title": "Total Copies"
-          },
-          "relevance": {
-            "type": "number",
-            "title": "Relevance"
-          },
-          "reason": {
-            "type": "string",
-            "title": "Reason"
-          }
-        },
-        "type": "object",
-        "required": [
-          "id",
-          "university_id",
-          "title",
-          "subtitle",
-          "isbn10",
-          "isbn13",
-          "language",
-          "publication_year",
-          "category_id",
-          "publisher_id",
-          "is_reference_only",
-          "authors",
-          "available_copies",
-          "total_copies",
-          "relevance",
-          "reason"
-        ],
-        "title": "RecommendedBook"
-      },
-      "SourcePassage": {
-        "properties": {
-          "number": {
-            "type": "integer",
-            "title": "Number"
-          },
-          "title": {
-            "type": "string",
-            "title": "Title"
-          },
-          "page": {
-            "type": "integer",
-            "title": "Page"
-          },
-          "excerpt": {
-            "type": "string",
-            "title": "Excerpt"
-          }
-        },
-        "type": "object",
-        "required": [
-          "number",
-          "title",
-          "page",
-          "excerpt"
-        ],
-        "title": "SourcePassage"
-      },
-      "StudyRequest": {
-        "properties": {
-          "mode": {
-            "type": "string",
-            "enum": [
-              "quiz",
-              "flashcards",
-              "notes"
-            ],
-            "title": "Mode"
-          },
-          "document_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Document Id"
-          },
-          "page": {
-            "anyOf": [
-              {
-                "type": "integer",
-                "minimum": 1.0
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Page"
-          },
-          "focus": {
-            "type": "string",
-            "maxLength": 250,
-            "title": "Focus",
-            "default": ""
-          },
-          "quantity": {
-            "type": "integer",
-            "enum": [
-              3,
-              5,
-              8
-            ],
-            "title": "Quantity",
-            "default": 5
-          },
-          "difficulty": {
-            "type": "string",
-            "enum": [
-              "basic",
-              "intermediate",
-              "exam"
-            ],
-            "title": "Difficulty",
-            "default": "intermediate"
-          },
-          "language": {
-            "type": "string",
-            "enum": [
-              "English",
-              "Hindi"
-            ],
-            "title": "Language",
-            "default": "English"
-          },
-          "cloud_consent": {
-            "type": "boolean",
-            "title": "Cloud Consent",
-            "default": false
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "mode"
-        ],
-        "title": "StudyRequest"
-      },
-      "StudyResponse": {
-        "properties": {
-          "mode": {
-            "type": "string",
-            "enum": [
-              "quiz",
-              "flashcards",
-              "notes"
-            ],
-            "title": "Mode"
-          },
-          "items": {
-            "items": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/QuizItem"
-                },
-                {
-                  "$ref": "#/components/schemas/FlashcardItem"
-                },
-                {
-                  "$ref": "#/components/schemas/NoteItem"
-                }
-              ]
-            },
-            "type": "array",
-            "title": "Items"
-          },
-          "summary": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Summary"
-          },
-          "warning": {
-            "type": "string",
-            "title": "Warning"
-          },
-          "coverage_warning": {
-            "type": "string",
-            "title": "Coverage Warning"
-          },
-          "document_id": {
-            "anyOf": [
-              {
-                "type": "string",
-                "format": "uuid"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Document Id"
-          },
-          "document_title": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Document Title"
-          },
-          "page": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Page"
-          },
-          "focus": {
-            "type": "string",
-            "title": "Focus"
-          },
-          "language": {
-            "type": "string",
-            "enum": [
-              "English",
-              "Hindi"
-            ],
-            "title": "Language"
-          },
-          "difficulty": {
-            "type": "string",
-            "title": "Difficulty"
-          },
-          "sources": {
-            "items": {
-              "$ref": "#/components/schemas/SourcePassage"
-            },
-            "type": "array",
-            "title": "Sources"
-          },
-          "provider": {
-            "type": "string",
-            "title": "Provider"
-          },
-          "model": {
-            "type": "string",
-            "title": "Model"
-          }
-        },
-        "type": "object",
-        "required": [
-          "mode",
-          "items",
-          "warning",
-          "coverage_warning",
-          "focus",
-          "language",
-          "difficulty",
-          "sources",
-          "provider",
-          "model"
-        ],
-        "title": "StudyResponse"
       }
     },
     "securitySchemes": {

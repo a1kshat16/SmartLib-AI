@@ -27,7 +27,7 @@ If using the complete project ZIP instead of the small update ZIP, set $Update t
 
 Sign in as the sole administrator, complete OTP, open Members, search for the student or faculty member, click **Remove member**, review the account name and confirm. A removed account is inactive, removed from normal member lists and blocked from signing in, refreshing tokens or using authenticated APIs. Its record and loan/fine/audit history remain in PostgreSQL. Its email and username remain reserved; there is no permanent erase/restore/re-registration option in this update.
 
-The only administrator (and any privileged staff role in legacy data) cannot be removed. Students, faculty and non-super-admin staff cannot call the deletion endpoint.
+The only administrator and legacy university administrator roles cannot be removed. The super administrator can remove an operational librarian subject to the same outstanding-obligation checks. Students, faculty and non-super-admin staff cannot call the deletion endpoint.
 
 To avoid leaving unresolved library obligations behind, a member with active/overdue loans, pending/ready reservations, or an outstanding fine receives a clear error. Return/settle loans, cancel reservations and settle fines before retrying. To block access immediately, use the existing Change status > suspended action, then settle the member's obligations and remove the account.
 

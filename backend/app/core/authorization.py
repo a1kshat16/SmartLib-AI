@@ -57,8 +57,15 @@ class AuthorizationService:
         if requested_role not in ROLE_HIERARCHY:
             raise AuthorizationError("Unknown role")
 
-        if requested_role in {"super_admin", "university_admin", "librarian"}:
-            raise AuthorizationError("Only the existing SmartLib administrator may have a staff role.")
+        if requested_role in {"super_admin", "university_admin"}:
+            raise AuthorizationError(
+                "Only the existing SmartLib administrator may hold an administrator role."
+            )
+
+        if requested_role == "librarian" and not self.is_super_admin(actor):
+            raise AuthorizationError(
+                "Only the SmartLib administrator can appoint librarians."
+            )
 
         actor_level = get_role_level(self.roles.get_user_roles(actor.id))
 

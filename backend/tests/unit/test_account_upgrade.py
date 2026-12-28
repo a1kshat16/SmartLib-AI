@@ -116,8 +116,8 @@ def test_registration_requires_otp(monkeypatch, context):
     assert exc.value.status_code == 503
 
 
-@pytest.mark.parametrize("role", ["super_admin", "university_admin", "librarian"])
-def test_admin_cannot_grant_another_staff_role(role):
+@pytest.mark.parametrize("role", ["super_admin", "university_admin"])
+def test_admin_cannot_grant_another_administrator_role(role):
     service = AuthorizationService(Mock())
     service.require_permission = Mock()
     service.roles.get_user_roles = Mock(return_value=["super_admin"])
@@ -126,7 +126,7 @@ def test_admin_cannot_grant_another_staff_role(role):
     assert exc.value.status_code == 403
 
 
-@pytest.mark.parametrize("rows", [[], [("wrong", "super_admin", True)], [("smartlib_admin", "super_admin", False)], [("smartlib_admin", "super_admin", True), ("another", "librarian", True)]])
+@pytest.mark.parametrize("rows", [[], [("wrong", "super_admin", True)], [("smartlib_admin", "super_admin", False)], [("smartlib_admin", "super_admin", True), ("another", "university_admin", True)]])
 def test_startup_refuses_non_single_admin(rows):
     with pytest.raises(RuntimeError):
         validate_admin_assignments(rows)

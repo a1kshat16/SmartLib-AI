@@ -719,28 +719,70 @@ def test_super_admin_removes_member_and_invalidates_access(context):
     response = request(context, "DELETE", f"/users/{member}", role="super_admin")
     assert_status(response, 204)
     assert response.content == b""
-    row = context["db"].execute(select(users).where(users.c.id == member)).mappings().one()
+    row = (
+        context["db"]
+        .execute(select(users).where(users.c.id == member))
+        .mappings()
+        .one()
+    )
     assert row["deleted_at"] is not None and row["status"] == "inactive"
     refresh = TABLES["refresh_tokens"]
     revoked = context["db"].scalar(
-        select(refresh.c.revoked_at).where(refresh.c.token_hash == hash_token(tokens.refresh_token))
+        select(refresh.c.revoked_at).where(
+            refresh.c.token_hash == hash_token(tokens.refresh_token)
+        )
     )
     assert revoked is not None
     assert_status(request(context, "GET", "/auth/me", role="student"), 401)
     assert_status(request(context, "GET", f"/users/{member}", role="super_admin"), 404)
-    assert_status(request(context, "DELETE", f"/users/{member}", role="super_admin"), 404)
+    assert_status(
+        request(context, "DELETE", f"/users/{member}", role="super_admin"), 404
+    )
     listing = request(context, "GET", "/users?page_size=100", role="super_admin")
     assert_status(listing, 200)
     assert str(member) not in {item["id"] for item in listing.json()["items"]}
 
 
-@pytest.mark.parametrize("role,target", [
-    ("student", "foreign_student"),
-    ("librarian", "student"),
-    ("admin", "student"),
-    ("super_admin", "super_admin"),
-    ("super_admin", "admin"),
-])
+@pytest.mark.parametrize(
+    "role,target",
+    [
+        ("student", "foreign_student"),
+        ("librarian", "student"),
+        ("admin", "student"),
+        ("super_admin", "super_admin"),
+        ("super_admin", "admin"),
+    ],
+)
 def test_member_removal_protected_roles(context, role, target):
     response = request(context, "DELETE", f"/users/{context[target]}", role=role)
     assert_status(response, 403)
+
+
+def test_super_admin_can_create_librarian(context):
+    payload = user_payload(context)
+    payload["role"] = "librarian"
+    response = request(context, "POST", "/users", role="super_admin", json=payload)
+    assert_status(response, 201)
+    created = response.json()
+    assert created["roles"] == ["librarian"]
+    assert not created["is_verified"]
+    response = request(
+        context, "GET", "/users?role=librarian&page_size=100", role="super_admin"
+    )
+    assert_status(response, 200)
+    assert created["id"] in {item["id"] for item in response.json()["items"]}
+
+
+def test_librarian_cannot_appoint_another_librarian(context):
+    payload = user_payload(context)
+    payload["role"] = "librarian"
+    response = request(context, "POST", "/users", role="librarian", json=payload)
+    assert_status(response, 403)
+
+
+def test_super_admin_can_remove_librarian(context):
+    response = request(
+        context, "DELETE", f"/users/{context['librarian']}", role="super_admin"
+    )
+    assert_status(response, 204)
+    assert_status(request(context, "GET", "/auth/me", role="librarian"), 401)

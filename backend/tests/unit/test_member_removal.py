@@ -84,7 +84,7 @@ def test_permission_required(setup):
     assert_unchanged(member, db, tokens)
 
 
-@pytest.mark.parametrize("roles", [["super_admin"], ["university_admin"], ["librarian"]])
+@pytest.mark.parametrize("roles", [["super_admin"], ["university_admin"]])
 def test_staff_protected(setup, roles):
     actor, member, db, service, _, tokens = setup
     service.roles.get_user_roles.return_value = roles
@@ -160,3 +160,14 @@ def test_remove_http_route(monkeypatch, blocked):
         assert response.json()["detail"] == "Settle outstanding fines"
     else:
         assert response.content == b""
+
+
+def test_admin_can_remove_librarian_preserving_audit(setup):
+    actor, member, db, service, _, tokens = setup
+    service.roles.get_user_roles.return_value = ["librarian"]
+    service.remove_user(actor, member.id)
+    assert member.deleted_at is not None
+    assert member.status == UserStatus.INACTIVE
+    tokens.revoke_all.assert_called_once_with(member.id)
+    service.audit.record.assert_called_once()
+    db.commit.assert_called_once()

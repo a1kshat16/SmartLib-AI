@@ -184,3 +184,9 @@ text. See [Admin analytics guide](docs/ADMIN_ANALYTICS.md).
 Existing configured Phase 6 installations: extract this complete archive
 into a separate folder and run `apply_analytics_update.py --project PATH --check`
 then run without `--check` to install. Stop SmartLib before applying the update.
+
+### Librarian workspace
+
+Sign in as the single administrator and open **Librarians → Create** to appoint a university-scoped librarian. Each new librarian verifies their email and receives OTP at sign-in using the common login. The dedicated /librarian workspace supports circulation, inventory, catalogue, reports and the AI assistant, without administrator account management or system settings. See [Librarian portal](docs/LIBRARIAN_PORTAL.md).
+
+Existing Phase 7 installations: stop SmartLib, extract this archive separately, and run `apply_librarian_update.py --project PATH --check` then without `--check`. Existing data and .env are unchanged.
